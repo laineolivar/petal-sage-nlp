@@ -3,7 +3,7 @@
 
 *Where every style blossoms.*
 
-An end-to-end natural language processing (NLP) and machine learning web application built using Python and Flask to predict customer recommendations from clothing reviews.
+An end-to-end Natural Language Processing (NLP) and machine learning web application built with Python and Flask to predict customer recommendations from clothing reviews.
 
 ## 📌 Project Overview
 
@@ -13,7 +13,7 @@ The application allows users to browse clothing products, search and filter item
 
 A trained Logistic Regression classifier analyses review titles and descriptions to predict whether a customer would recommend a clothing item.
 
-The project demonstrates the integration of text preprocessing, feature engineering, machine learning, and web application development into an interactive user-facing application.
+The project demonstrates the integration of data preprocessing, feature engineering, machine learning, and web development into an interactive user-facing application.
 
 ## 🛠️ Technologies Used
 
@@ -25,9 +25,9 @@ The project demonstrates the integration of text preprocessing, feature engineer
 | NumPy | Numerical operations and embeddings |
 | scikit-learn | Feature extraction and classification |
 | SciPy | Sparse numerical representations |
-| Regular Expressions | Text tokenisation and preprocessing |
+| Regex | Text tokenisation and preprocessing |
 | Pickle | Model and preprocessing serialisation |
-| HTML & CSS | User interface development |
+| HTML & CSS | Frontend development |
 | Jupyter Notebook | Model experimentation and evaluation |
 
 ## ✨ Key Features
@@ -36,20 +36,20 @@ The project demonstrates the integration of text preprocessing, feature engineer
 
 - Browse clothing products.
 - Filter products by department.
-- Search for products using normalised keywords.
-- View product information and existing customer reviews.
+- Search using normalised keywords.
+- View product descriptions and existing customer reviews.
 
 ### Machine Learning Recommendation Prediction
 
 - Submit a review title, description, and rating.
 - Generate a recommendation prediction using a trained classifier.
-- Predict whether a customer would recommend a clothing item based on their written review.
+- Predict whether a customer would recommend the selected item.
 
 ### Human-in-the-Loop Prediction
 
-Users can accept or override the model's prediction before submitting their review.
+Users can accept or override the model's recommendation prediction before submitting their review.
 
-This allows users to retain control over the final recommendation.
+This allows users to retain control over their final recommendation.
 
 ### Persistent Review Storage
 
@@ -61,7 +61,7 @@ Reviews remain accessible through dedicated review pages after restarting the ap
 
 ### 1. Text Preprocessing
 
-The NLP pipeline prepares customer reviews for machine learning through:
+The NLP pipeline prepares customer reviews using:
 
 - Text normalisation and lowercasing
 - Regex-based tokenisation
@@ -73,7 +73,7 @@ The NLP pipeline prepares customer reviews for machine learning through:
 
 ### 2. Feature Engineering
 
-Three text representation techniques were investigated.
+Three text representation techniques were investigated:
 
 **CountVectorizer**
 
@@ -115,21 +115,23 @@ The selected model used CountVectorizer features derived from combined review ti
 | Accuracy | 90.06% |
 | F1-score | 93.99% |
 
-These results reflect the original coursework evaluation. Additional validation would be needed to establish generalisation to new customer reviews.
+These results reflect the original coursework evaluation conducted using the original dataset.
+
+They do not represent performance on the synthetic demonstration dataset.
+
+Further validation would be required to establish model generalisation to new customer reviews.
 
 The trained classifier, fitted vectorizer, and preprocessing resources were serialised and integrated into the Flask application.
 
 ## ⚙️ Application Workflow
 
 1. A user selects a clothing product.
-2. The user submits a review title, description, and rating.
+2. The user enters a review title, description, and rating.
 3. The application preprocesses the review text.
 4. The fitted CountVectorizer transforms the text into numerical features.
-5. The Logistic Regression model predicts a recommendation.
+5. The trained Logistic Regression model predicts a recommendation.
 6. The user accepts or overrides the prediction.
 7. The confirmed review is saved and displayed.
-
-This workflow demonstrates how a trained machine learning model can be integrated into a practical web application.
 
 ## 📁 Repository Structure
 
@@ -145,17 +147,38 @@ petal-sage-nlp/
 └── Petal & Sage/
     ├── app.py
     ├── requirements.txt
+    ├── demo_clothing_reviews.csv
     ├── combined_count_model.pkl
     ├── combined_count_vectorizer.pkl
     ├── review_preprocessing.pkl
+    ├── new_reviews.csv
     ├── templates/
-    ├── static/
-    └── new_reviews.csv
+    └── static/
 ```
 
-The original application also uses a clothing review dataset.
+## 📊 Demonstration Dataset
 
-The dataset is not included in the public repository pending confirmation of redistribution permissions.
+This repository includes `demo_clothing_reviews.csv`, a small synthetic dataset created specifically to demonstrate the application's functionality.
+
+The dataset contains:
+
+- 6 fictional clothing products
+- 12 synthetic customer reviews
+- Positive and negative review examples
+- Clothing descriptions and department classifications
+- Product identifiers and recommendation labels
+
+The synthetic data follows the structure expected by the Flask application.
+
+### Data Privacy and Attribution
+
+The original university-provided coursework dataset is excluded from public distribution.
+
+All examples in `demo_clothing_reviews.csv` are fictional and were independently generated for demonstration purposes.
+
+The trained model and preprocessing resources originate from the original coursework experiments.
+
+**Important:** The reported model evaluation metrics were obtained from the original dataset, not the synthetic demonstration data.
 
 ## 🚀 Getting Started
 
@@ -164,8 +187,6 @@ The dataset is not included in the public repository pending confirmation of red
 - Python 3.12
 - pip
 - Git
-- Compatible clothing review data
-- Required trained model and preprocessing resources
 
 ### 1. Clone the Repository
 
@@ -201,24 +222,19 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-### 4. Prepare Application Resources
+### 4. Configure the Demonstration Dataset
 
-The original application expects:
+Ensure `demo_clothing_reviews.csv` is located in the same directory as `app.py`.
 
-- A compatible clothing review dataset
-- The trained Logistic Regression model
-- The fitted CountVectorizer
-- The saved preprocessing resources
+The application should load the demonstration dataset using:
 
-The original coursework dataset is not publicly distributed with this repository.
+```python
+data = pd.read_csv(BASE_DIR / "demo_clothing_reviews.csv")
+```
 
-A compatible, appropriately licensed dataset must be provided before the original application can run successfully.
-
-The application may require additional configuration if a replacement dataset has a different structure.
+The original coursework dataset is not required for the demonstration catalogue.
 
 ### 5. Run the Application
-
-Once the required resources are available:
 
 ```bash
 python app.py
@@ -228,7 +244,9 @@ Open the application in your browser:
 
 http://127.0.0.1:5000
 
-**Note:** The application has not been independently verified to run from a clean clone without the original dataset.
+The application uses the saved classifier and preprocessing resources to generate recommendation predictions.
+
+**Note:** The demonstration dataset has been checked against the application's expected columns, but the complete application has not yet been independently tested from a clean clone.
 
 ## 🖼️ Application Demonstration
 
@@ -236,11 +254,11 @@ http://127.0.0.1:5000
 
 Browse the clothing catalogue and search for products.
 
-![Petal and Sage Homepage](screenshots/homepage.png)
+![Petal & Sage Homepage](screenshots/homepage.png)
 
 ### Product Details
 
-View clothing information and customer reviews.
+View clothing information and existing customer reviews.
 
 ![Product Details](screenshots/product-page.png)
 
@@ -258,7 +276,7 @@ Accept or override the prediction before saving the review.
 
 ## 👩‍💻 My Contributions
 
-This project was completed across two development milestones.
+This project was developed across two milestones.
 
 ### Milestone I — NLP and Machine Learning
 
@@ -267,64 +285,65 @@ This project was completed across two development milestones.
 - Implemented TF-IDF-weighted document embeddings.
 - Trained and evaluated nine Logistic Regression model configurations.
 - Compared model performance and selected a classifier for integration.
-- Saved the trained model and preprocessing resources for application use.
+- Serialised the trained model and preprocessing resources.
 
 ### Milestone II — Web Application Development
 
-- Designed and implemented the Flask-based clothing boutique application.
-- Developed product browsing, filtering, and keyword search functionality.
-- Integrated the trained classifier into the review submission workflow.
+- Designed and developed the Flask-based clothing boutique application.
+- Implemented product browsing, category filtering, and keyword search.
+- Integrated the trained machine learning classifier into the review submission workflow.
 - Implemented prediction confirmation and override functionality.
-- Developed persistent CSV-based review storage with unique identifiers.
-- Created the frontend interface using HTML and CSS.
+- Developed persistent CSV-based review storage using unique identifiers.
+- Designed the website interface using HTML and CSS.
 
 ## 💡 Key Skills Demonstrated
 
 - Natural Language Processing
 - Text preprocessing and feature engineering
 - Supervised machine learning
-- Model evaluation and comparison
+- Model evaluation
 - Sparse and dense text representations
 - Python programming
 - Flask web development
 - HTML and CSS
 - Data persistence
 - Machine learning integration
-- User-centred application design
 
 ## 📚 Lessons Learned
 
-This project provided practical experience in developing an end-to-end machine learning application.
+This project provided practical experience developing an end-to-end machine learning application.
 
 Key learning outcomes included:
 
-- Understanding differences between sparse and dense text representations.
-- Comparing machine learning configurations using classification metrics.
+- Understanding the trade-offs between sparse and dense text representations.
+- Evaluating alternative machine learning configurations.
 - Maintaining consistency between training and inference preprocessing.
-- Integrating trained models into interactive applications.
-- Developing user-facing functionality around machine learning predictions.
-- Understanding the importance of preventing data leakage during model evaluation.
+- Integrating trained classifiers into interactive applications.
+- Designing user-facing applications that incorporate human feedback.
+- Recognising the importance of robust evaluation and preventing data leakage.
 
 ## 🔮 Future Improvements
 
 Potential improvements include:
 
 - Implementing stratified k-fold cross-validation.
-- Investigating possible overfitting and data leakage.
-- Expanding model evaluation to unseen customer reviews.
+- Investigating possible model overfitting.
+- Evaluating performance on additional unseen customer reviews.
 - Introducing automated unit and integration tests.
 - Replacing CSV-based review storage with SQLite.
 - Improving error handling and input validation.
-- Supporting a publicly redistributable demonstration dataset.
-- Deploying the application for an accessible live demonstration.
+- Expanding the demonstration product catalogue.
+- Deploying the application to a cloud platform.
 
 ## 🎓 Academic Context
 
 Developed as part of **COSC2820 — Advanced Programming for Data Science**, Master of Data Science, RMIT University (2026).
 
-This project demonstrates the practical application of natural language processing, supervised machine learning, and software development.
+This project demonstrates the practical application of natural language processing, machine learning, and software development.
 
-Original assessment materials and third-party datasets remain subject to their respective academic and licensing requirements.
+The public repository contains independently developed application code, demonstration data, and project documentation.
+
+Original university-provided datasets, assessment instructions, and restricted teaching materials are excluded.
 
 ## 👩‍💻 Author
 
