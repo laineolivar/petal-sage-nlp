@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>{{ review["Title"] }} | Petal &amp; Sage</title>
+</head>
+<body>
+
+     <header class="site-header">
+        <a href="{{ url_for('home') }}" class="store-logo">
+             Petal &amp; Sage
+        </a>
+
+        <span class="store-tagline">
+            Where every style blossoms.
+        </span>
+    </header>
+
+    <main>
+
+        <p>
+            <a href="{{ url_for('item_detail', clothing_id=review['Clothing ID']) }}" 
+                class="back-button">
+                &larr; Back to clothing item
+            </a>
+        </p>
+
+        <section class="single-review">
+
+            <h1>{{ review["Title"] }}</h1>
+
+            <p>
+                <strong>Rating:</strong>
+                {{ review["Rating"] }}/5
+            </p>
+
+            <p>{{ review["Review Text"] }}</p>
+
+            <p>
+                <strong>Recommended:</strong>
+
+                {% if review["Recommended IND"] == 1 %}
+                    Yes
+                {% else %}
+                    No
+                {% endif %}
+            </p>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

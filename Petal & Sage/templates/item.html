@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>{{ item["Clothes Title"] }} | Petal &amp; Sage</title>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a href="{{ url_for('home') }}" class="store-logo">
+            Petal &amp; Sage
+        </a>
+
+        <span class="store-tagline">
+            Where every style blossoms.
+        </span>
+    </header>
+
+    <main>
+
+    <p>
+        <a href="{{ url_for('home') }}" class="back-button">
+            &larr; Back to Petal &amp; Sage
+        </a>
+    </p>
+
+    <section class="item-details">
+
+        <h1>{{ item["Clothes Title"] }}</h1>
+
+        <p>{{ item["Clothes Description"] }}</p>
+
+        <p>
+            <strong>Category:</strong>
+            {{ item["Class Name"] }}
+        </p>
+
+        <p>
+        <strong>Department:</strong>
+            {{ item["Department Name"] }} 
+        </p>
+
+        <p>
+            <strong>Clothing ID:</strong>
+            {{ item["Clothing ID"] }}
+        </p>
+
+    </section>
+
+    <section class="review-form-section">
+
+        <h2>Add a Review</h2>
+
+        <form method="POST" class="review-form">
+
+            <p>
+                <label for="review_title">Review Title:</label><br>
+                <input
+                    type="text"
+                    id="review_title"
+                    name="review_title"
+                    required
+                >
+            </p>
+
+            <p>
+                <label for="review_text">Review:</label><br>
+                <textarea
+                    id="review_text"
+                    name="review_text"
+                    rows="5"
+                    cols="50"
+                    required
+                ></textarea>
+            </p>
+
+            <p>
+                <label for="rating">Rating:</label><br>
+                <select id="rating" name="rating" required>
+                    <option value="">Select a rating</option>
+                    <option value="1">1 - Poor</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5 - Excellent</option>
+                </select>
+            </p>
+
+            <button type="submit" name="action" value="predict">
+                Predict Recommendation
+            </button>
+            
+        </form>
+
+    </section>
+
+    {% if prediction is not none %}
+
+        <section class="prediction-section">
+
+            <h3>Recommendation Prediction</h3>
+
+            {% if prediction == 1 %}
+                <p><strong>Our model predicts: Recommended</strong></p>
+            {% else %}
+                <p><strong>Our model predicts: Not Recommended</strong></p>
+            {% endif %}
+
+            <form method="POST">
+
+                <input type="hidden" name="review_title" value="{{ review_title }}">
+                <input type="hidden" name="review_text" value="{{ review_text }}">
+                <input type="hidden" name="rating" value="{{ rating }}">
+
+                <p>
+                    You can accept the prediction or change it before confirming your review.
+                </p>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="final_recommendation"
+                        value="1"
+                        {% if prediction == 1%}checked{% endif %}
+                    >
+                    Recommended
+                </label>
+
+                <br>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="final_recommendation"
+                        value="0"
+                        {% if prediction == 0%}checked{% endif %}
+                    >
+                    Not Recommended
+                </label>
+
+                <br><br>
+
+                <button type="submit" name="action" value="confirm">
+                    Confirm Review
+                </button>
+            </form>
+
+        </section>
+
+    {% endif %}
+    
+    <hr>
+
+    <h2>Customer Reviews</h2>
+
+    <p>
+        <strong>{{ reviews|length }}</strong> review(s)
+    </p>
+
+    {% if reviews %}
+
+        {% for review in reviews %}
+
+            <div class="review-card">
+
+                <h3>
+                    {% if review["Title"] %}
+                        {{ review["Title"] }}
+                    {% else %}
+                        Untitled Review
+                    {% endif %}
+                </h3>
+
+                <p>
+                    <strong>Rating:</strong>
+                    {{ review["Rating"] }}/5
+                </p>
+
+                <p>{{ review["Review Text"] }}</p>
+
+                <p>
+                    <strong>Recommended:</strong>
+
+                    {% if review["Recommended IND"] == 1 %}
+                        Yes
+                    {% else %}
+                        No
+                    {% endif %}
+                </p>
+
+                {% if review.get("Review ID") %}
+                    <p>
+                        <a href="{{ url_for('review_detail', review_id=review['Review ID']) }}" 
+                            class="back-button">
+                            View this review
+                        </a>
+                    </p>
+
+                {% endif %}
+
+            </div>
+        
+        {% endfor %}
+    
+    {% else %}
+
+        <p>This item has no reviews yet.</p>
+
+    {% endif %}
+
+    </main>
+
+</body>
+
+</html>

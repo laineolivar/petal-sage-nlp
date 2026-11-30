@@ -1,0 +1,347 @@
+:root {
+    --pink: #f4c7d9;
+    --light-pink: #fdf3f7;
+    --green: #6f8f72;
+    --dark-green: #49654c;
+    --light-green: #edf4ee;
+    --text: #2b2b2b;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--light-pink);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    color: #222;
+}
+
+h1,
+h2,
+h3 {
+    font-family: "Arial Rounded MT Bold", "Avenir Next", Arial, sans-serif;
+    line-height: 1.2;
+    color: var(--dark-green);
+}
+
+h1 {
+    letter-spacing: -0.5px;
+}
+
+h2 {
+    letter-spacing: 0.2px;
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px;
+}
+
+.site-header {
+    background-color: var(--dark-green);
+    color: white;
+    padding: 20px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.store-logo {
+    color: white;
+    text-decoration: none;
+    font-size: 1.25rem;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.store-tagline {
+    font-size: 0.9rem;
+    color: #ddd;
+}
+
+.category-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.category-links a {
+    display: inline-block;
+    padding: 9px 16px;
+    margin: 4px 6px 4px 0;
+    border: 1px solid var(--pink);
+    border-radius: 24px;
+    background-color: white;
+    color: var(--dark-green);
+    text-decoration: none;
+}
+
+.category-links a:hover {
+    background-color: var(--pink);
+    color: var(--dark-green);
+}
+
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 24px 0 28px;
+}
+
+.search-form label {
+    font-weight: 600;
+}
+
+.search-form input {
+    width: 280px;
+    padding: 10px 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    background-color: white;
+}
+
+.search-form input:focus {
+    outline: none;
+    border-color: #222;
+}
+
+.search-form button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--green);
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.search-form button:hover {
+    background-color: var(--dark-green);
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 20px;
+}
+
+.product-card {
+    background-color: white;
+    border: 1px solid var(--pink);
+    border-radius: 10px;
+    padding: 24px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.product-card h3 {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.product-card h3 a {
+    text-decoration: none;
+}
+
+.product-card h3 a:hover {
+    text-decoration: underline;
+}
+
+.product-card p {
+    margin: 10px 0;
+}
+
+@media (max-width: 900px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.view-item-button {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 9px 16px;
+    background-color: var(--green);
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.view-item-button:hover {
+    background-color: var(--dark-green);
+    color: white;
+}
+
+.item-details {
+    background-color: white;
+    border: 1px solid var(--pink);
+    border-radius: 10px;
+    padding: 28px;
+    margin: 20px 0 32px;
+}
+
+.item-details h1 {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.item-details p:last-child {
+    margin-bottom: 0;
+}
+
+.review-form-section {
+    background-color: white;
+    border: 1px solid var(--pink);
+    border-radius: 10px;
+    padding: 28px;
+    margin-bottom: 32px;
+}
+
+.review-form-section h2 {
+    margin-top: 0;
+}
+
+.review-form label {
+    font-weight: 600;
+}
+
+.review-form input[type="text"],
+.review-form textarea,
+.review-form select {
+    width: 100%;
+    max-width: 600px;
+    padding: 10px 12px;
+    margin-top: 6px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.review-form textarea {
+    resize: vertical;
+}
+
+.review-form button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--green);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.review-form button:hover {
+    background-color: var(--dark-green);
+}
+
+.prediction-section {
+    background-color: var(--light-green);
+    border: 2px solid var(--green);
+    border-radius: 10px;
+    padding: 28px;
+    margin-bottom: 32px;
+}
+
+.prediction-section h3 {
+    margin-top: 0;
+    font-size: 1.4rem;
+}
+
+.prediction-section button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--green);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.prediction-section button:hover {
+    background-color: var(--dark-green);
+}
+
+.review-card {
+    background-color: white;
+    border: 1px solid var(--pink);
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 18px;
+}
+
+.review-card h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.review-card p {
+    margin: 8px 0;
+}
+
+.single-review {
+    background-color: white;
+    border: 1px solid var(--pink);
+    border-radius: 10px;
+    padding: 28px;
+    margin-top: 20px;
+}
+
+.single-review h1 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.single-review p {
+    margin: 14px 0;
+}
+
+.single-review p:last-child {
+    margin-bottom: 0;
+}
+
+.back-button {
+    display: inline-block;
+    padding: 9px 16px;
+    background-color: var(--pink);
+    color: var(--dark-green);
+    text-decoration: none;
+    border: 1px solid var(--pink);
+    border-radius: 20px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.back-button:hover {
+    background-color: var(--green);
+    border-color: var(--green);
+    color: white;
+    transform: translateY(-1px);
+}

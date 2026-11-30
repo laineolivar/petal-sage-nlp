@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Petal &amp; Sage | Clothing Boutique</title>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a href="{{ url_for('home') }}" class="store-logo">
+            Petal &amp; Sage
+        </a>
+
+        <span class="store-tagline">
+            Where every style blossoms.
+        </span>
+    </header>
+
+    <main>
+
+        <h1>Welcome to Petal &amp; Sage</h1>
+        <p>Browse our collection and discover your next favourite look.</p>
+
+        <!-- Search form-->
+        <form method="GET" action="/" class="search-form">
+            <label for="search">Search for clothing:</label>
+
+            <input
+                type = "text"
+                id = "search"
+                name = "q"
+                placeholder = "e.g. dress"
+                value = "{{ query }}"
+            >
+
+            <button type = "submit">Search</button>
+        </form>
+
+        <!-- Clothing categories -->
+        <h2>Shop by Category</h2>
+
+        <div class="category-links">
+            <a href="{{ url_for('home') }}">All Clothing</a>
+
+            {% for category in categories %}
+                <a href="{{ url_for('home', category=category) }}">
+                    {{ category }}
+                </a>
+            {% endfor %}
+        </div>
+
+        {% if selected_category %}
+            <p>
+                Showing items in:
+                <strong>{{ selected_category }}</strong>
+            </p>
+        {% endif %}
+
+        {% if query %}
+            <p>
+                <strong>{{ result_count }}</strong>
+                clothing item(s) found for
+                "<strong>{{ query }}</strong>"
+            </p>
+        {% endif %}
+
+        <h2>Clothing Items</h2>
+
+        {% if items %}
+
+            <div class="product-grid">
+
+                {% for item in items %}
+
+                    <div class="product-card">
+                        <h3>
+                            <a href="{{ url_for('item_detail', clothing_id=item['Clothing ID']) }}">
+                                {{ item["Clothes Title"] }}
+                            </a>
+                        </h3>
+
+                        <p>
+                            {{ item["Clothes Description"] }}
+                        </p>
+
+                        <p>
+                            <strong>Category:</strong>
+                            {{ item["Class Name"] }}
+                        </p>
+
+                        <p>
+                            <strong>Clothing ID:</strong>
+                            {{ item["Clothing ID"] }}
+                        </p>
+
+                        <a
+                            href="{{ url_for('item_detail', clothing_id=item['Clothing ID']) }}"
+                            class="view-item-button"
+                        >
+                            View Item
+                        </a>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p>No clothing items matched your search.</p>
+
+        {% endif %}
+
+    </main>
+
+</body>
+
+</html>
