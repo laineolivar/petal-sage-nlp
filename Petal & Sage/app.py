@@ -16,7 +16,7 @@ with open(BASE_DIR / "combined_count_model.pkl", "rb") as file:
 with open(BASE_DIR / "combined_count_vectorizer.pkl", "rb") as file:
      recommendation_vectorizer = pickle.load(file)
 
-data = pd.read_csv(BASE_DIR / "assignment3_II.csv")
+data = pd.read_csv(BASE_DIR / "demo_clothing_reviews.csv")
 
 new_reviews_file = BASE_DIR / "new_reviews.csv"
 
