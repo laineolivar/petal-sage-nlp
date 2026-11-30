@@ -166,6 +166,22 @@ http://127.0.0.1:5000
 
 ## Demonstration
 
+### Homepage
+
+![Homepage](screenshots/homepage.png)
+
+### Product Details
+
+![Product Details](screenshots/product-page.png)
+
+### Recommendation Prediction
+
+![Recommendation Prediction](screenshots/prediction.png)
+
+### Confirmed Review
+
+![Confirmed Review](screenshots/confirmed-review.png)
+
 ### Example review submission
 
 | Input | Example |
