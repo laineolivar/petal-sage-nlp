@@ -1,23 +1,22 @@
-# Python cache
+# Python
 __pycache__/
 *.pyc
 
 # Virtual environments
 .venv/
 venv/
-env/
 
-# Environment variables and API keys
-.env
-.env.*
-!.env.example
-
-# Jupyter checkpoints
+# Jupyter Notebook
 .ipynb_checkpoints/
 
-# Mac system files
+# macOS
 .DS_Store
 
-# IDE settings
-.vscode/
-.idea/
+# Environment variables
+.env
+
+# Generated customer reviews
+new_reviews.csv
+
+# Restricted dataset
+assignment3_II.csv
